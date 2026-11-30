@@ -1,0 +1,8 @@
+{
+  "name": "mindz-agent-plugins",
+  "description": "MINDZ plugins for AI assistants.",
+  "owner": { "name": "MINDZ" },
+  "plugins": [
+    { "name": "mindz", "source": "./plugins/mindz" }
+  ]
+}

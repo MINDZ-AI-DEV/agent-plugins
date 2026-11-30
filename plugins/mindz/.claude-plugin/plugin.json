@@ -1,0 +1,7 @@
+{
+  "name": "mindz",
+  "displayName": "MINDZ",
+  "version": "0.1.0",
+  "description": "Find jobs and read their latest saved candidate shortlists in MINDZ.",
+  "author": { "name": "MINDZ" }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "MINDZ": {
+      "type": "http",
+      "url": "https://app.mindz.dev/mcp"
+    }
+  }
+}

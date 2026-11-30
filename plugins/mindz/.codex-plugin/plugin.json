@@ -1,0 +1,16 @@
+{
+  "name": "mindz",
+  "version": "0.1.0",
+  "description": "Find jobs and read their latest saved candidate shortlists in MINDZ.",
+  "author": { "name": "MINDZ" },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MINDZ",
+    "shortDescription": "Find jobs and read shortlists",
+    "longDescription": "Recruiters can search jobs by title or Requisition ID and read saved candidate shortlists in their authorized MINDZ workspace. The plugin does not run matches or generate reports.",
+    "developerName": "MINDZ",
+    "category": "Productivity",
+    "capabilities": ["Read"]
+  }
+}
