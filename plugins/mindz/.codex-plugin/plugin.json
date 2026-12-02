@@ -1,16 +1,24 @@
 {
   "name": "mindz",
-  "version": "0.1.0",
-  "description": "Find jobs and read their latest saved candidate shortlists in MINDZ.",
-  "author": { "name": "MINDZ" },
+  "version": "0.1.1",
+  "description": "Find jobs, run matches, and generate or read candidate shortlists in MINDZ.",
+  "author": { "name": "MINDZ", "url": "https://github.com/MINDZ-AI-DEV" },
+  "homepage": "https://github.com/MINDZ-AI-DEV/agent-plugins#readme",
+  "repository": "https://github.com/MINDZ-AI-DEV/agent-plugins",
+  "keywords": ["recruiting", "job-matching", "shortlists"],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "MINDZ",
-    "shortDescription": "Find jobs and read shortlists",
-    "longDescription": "Recruiters can search jobs by title or Requisition ID and read saved candidate shortlists in their authorized MINDZ workspace. The plugin does not run matches or generate reports.",
+    "shortDescription": "Job matching and shortlists",
+    "longDescription": "Find jobs and read saved shortlists in your MINDZ workspace. With the recruiter role, run a new match, generate a shortlist from a completed match, or refresh both without replacing earlier results.",
     "developerName": "MINDZ",
     "category": "Productivity",
-    "capabilities": ["Read"]
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Show open jobs in my workspace.",
+      "Show the latest saved shortlist for a job.",
+      "Help me check the latest match for a job."
+    ]
   }
 }

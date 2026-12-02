@@ -1,8 +1,13 @@
 {
   "name": "mindz-agent-plugins",
-  "description": "MINDZ plugins for AI assistants.",
-  "owner": { "name": "MINDZ" },
+  "description": "MINDZ recruiting plugins for AI assistants.",
+  "owner": { "name": "MINDZ", "url": "https://github.com/MINDZ-AI-DEV" },
   "plugins": [
-    { "name": "mindz", "source": "./plugins/mindz" }
+    {
+      "name": "mindz",
+      "source": "./plugins/mindz",
+      "category": "Recruiting",
+      "tags": ["recruiting", "job-matching", "shortlists"]
+    }
   ]
 }

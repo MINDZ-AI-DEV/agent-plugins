@@ -1,7 +1,11 @@
 {
   "name": "mindz",
   "displayName": "MINDZ",
-  "version": "0.1.0",
-  "description": "Find jobs and read their latest saved candidate shortlists in MINDZ.",
-  "author": { "name": "MINDZ" }
+  "version": "0.1.1",
+  "description": "Find jobs, run matches, and generate or read candidate shortlists in MINDZ.",
+  "author": { "name": "MINDZ", "url": "https://github.com/MINDZ-AI-DEV" },
+  "homepage": "https://github.com/MINDZ-AI-DEV/agent-plugins#readme",
+  "repository": "https://github.com/MINDZ-AI-DEV/agent-plugins",
+  "documentationUrl": "https://github.com/MINDZ-AI-DEV/agent-plugins#readme",
+  "keywords": ["recruiting", "job-matching", "shortlists"]
 }
