@@ -1,7 +1,7 @@
 {
   "name": "mindz",
   "displayName": "MINDZ",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Find jobs, run matches, and generate or read candidate shortlists in MINDZ.",
   "author": { "name": "MINDZ", "url": "https://github.com/MINDZ-AI-DEV" },
   "homepage": "https://mindz.dev",

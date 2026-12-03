@@ -29,6 +29,23 @@ Adding a local marketplace on desktop does not add it to the web directory. If y
 
 For web access without the bundled skills, [add a custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server) at `https://app.mindz.dev/mcp` with **OAuth → Dynamic Client Registration**. Check [OpenAI’s current custom MCP availability and permissions](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) for what your account and workspace allow. Starting matches and generating shortlists also require write access in ChatGPT.
 
+## Export or publish a saved shortlist
+
+MINDZ exports the same saved shortlist in two formats: **CSV** (`.csv`, the default) for working with rows and columns, and **Markdown** (`.md`) for reading the report with headings, a candidate table, and source links. Neither export reruns the match or generates a new shortlist.
+
+| What you want | CSV | Markdown |
+| --- | --- | --- |
+| Read it in chat | “Show the saved shortlist as CSV text.” | “Show the saved shortlist as Markdown.” |
+| Save it locally | “Download the shortlist as a CSV file.” | “Download the shortlist as a Markdown file.” |
+| Upload the original to Drive | “Save the CSV in My Drive.” It stays a `.csv`, not a spreadsheet. | “Save the Markdown in My Drive.” It stays a `.md` file that [Google Docs can edit in place](https://support.google.com/docs/answer/18289341?hl=en). |
+| Create a native Google file | “Create a Google Sheet from the shortlist.” Ranks and scores are numbers; IDs and notes stay text. To replace a shortlist in an existing Sheet, specify the tab and range to replace. | “Convert the shortlist to a native Google Doc.” This creates a Docs file rather than uploading the `.md` file. |
+
+Ask for both the original and the native Google file if you want both. For a custom Doc or Sheet, you can also name the saved fields you need, such as rank, score, and source links. If you’ve edited the report, provide that file or its Drive link so the plugin uses your reviewed copy instead of exporting the generated version again.
+
+Local downloads don’t require Google. If your client can’t save the file directly, ask for a download link and open it while signed in to MINDZ.
+
+For Google uploads, connect a Google Drive account with write access and name the destination (My Drive or a specific folder). In Claude, enable the [Google Docs or Google Sheets connector](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) for native editing; these are separate from the Drive connector used for uploads.
+
 ## Sign out or switch MINDZ accounts
 
 ### ChatGPT
