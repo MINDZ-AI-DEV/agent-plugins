@@ -1,6 +1,6 @@
 # MINDZ recruiting plugin
 
-Install **MINDZ** from the marketplace for the connector and its recruiting skills: [find jobs](plugins/mindz/skills/find-jobs/SKILL.md), [read a saved shortlist](plugins/mindz/skills/read-shortlist/SKILL.md), and [run matches and generate shortlists](plugins/mindz/skills/manage-matches/SKILL.md) (recruiter role). The plugin includes the server URL; you don’t need to add a separate connector.
+Install **MINDZ** from the marketplace for the connector and its recruiting skills: [find jobs](plugins/mindz/skills/find-jobs/SKILL.md), [read a saved shortlist](plugins/mindz/skills/read-shortlist/SKILL.md), and [run matches and generate shortlists](plugins/mindz/skills/manage-matches/SKILL.md). Members have read-only access; recruiters and admins can run matches and generate shortlists in their MINDZ workspace. The plugin includes the server URL; you don’t need to add a separate connector.
 
 **Marketplace URL:** `https://github.com/MINDZ-AI-DEV/agent-plugins`
 
@@ -27,7 +27,7 @@ Install **MINDZ** from the marketplace for the connector and its recruiting skil
 
 Adding a local marketplace on desktop does not add it to the web directory. If you have a personal account and MINDZ isn’t listed, or the listing says [**Desktop only**](https://learn.chatgpt.com/docs/enterprise/plugin-management#desktop-only-plugins), use the desktop instructions for the full plugin.
 
-For web access without the bundled skills, [add a custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server) at `https://app.mindz.dev/mcp` with **OAuth → Dynamic Client Registration**. Check [OpenAI’s current custom MCP availability and permissions](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) for what your account and workspace allow. Starting matches and generating shortlists require write access in ChatGPT and the recruiter role in MINDZ.
+For web access without the bundled skills, [add a custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server) at `https://app.mindz.dev/mcp` with **OAuth → Dynamic Client Registration**. Check [OpenAI’s current custom MCP availability and permissions](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) for what your account and workspace allow. Starting matches and generating shortlists also require write access in ChatGPT.
 
 ## Sign out or switch MINDZ accounts
 
