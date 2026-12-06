@@ -1,6 +1,19 @@
 # MINDZ recruiting plugin
 
-Install **MINDZ** from the marketplace for the connector and its recruiting skills: [find jobs](plugins/mindz/skills/find-jobs/SKILL.md), [read a saved shortlist](plugins/mindz/skills/read-shortlist/SKILL.md), and [run matches and generate shortlists](plugins/mindz/skills/manage-matches/SKILL.md). Members have read-only access; recruiters and admins can run matches and generate shortlists in their MINDZ workspace. The plugin includes the server URL; you don’t need to add a separate connector.
+Install **MINDZ** from the marketplace for the connector and its recruiting skills. The server URL is included; you don’t need a separate connector.
+
+| What you want to do | Skill |
+| --- | --- |
+| Find open jobs or see which need attention | [Find jobs](plugins/mindz/skills/find-jobs/SKILL.md) |
+| Turn a hiring brief into a JD for review | [Draft a job description](plugins/mindz/skills/draft-job-description/SKILL.md) |
+| Find a row in the source Register or import its changes | [Sync a Register job](plugins/mindz/skills/sync-register-job/SKILL.md) |
+| Inspect requirements or analyze a JD without matching | [Prepare a job profile](plugins/mindz/skills/prepare-job-profile/SKILL.md) |
+| Check a candidate import or locate rows with issues | [Check a candidate registry](plugins/mindz/skills/check-candidate-registry/SKILL.md) |
+| Run a match, generate a shortlist, or track either | [Manage matches](plugins/mindz/skills/manage-matches/SKILL.md) |
+| See the evidence behind a saved ranking | [Review match evidence](plugins/mindz/skills/review-match-evidence/SKILL.md) |
+| Read, download, or publish a saved shortlist | [Read a shortlist](plugins/mindz/skills/read-shortlist/SKILL.md) |
+
+Workspace permissions determine which operations are available.
 
 **Marketplace URL:** `https://github.com/MINDZ-AI-DEV/agent-plugins`
 

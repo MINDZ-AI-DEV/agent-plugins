@@ -1,7 +1,7 @@
 {
   "name": "mindz",
-  "version": "0.1.3",
-  "description": "Find jobs, run matches, and generate or read candidate shortlists in MINDZ.",
+  "version": "0.1.4",
+  "description": "Draft job descriptions, sync jobs, check registry imports, review match evidence, and generate or export shortlists in MINDZ.",
   "author": { "name": "MINDZ", "url": "https://github.com/MINDZ-AI-DEV" },
   "homepage": "https://mindz.dev",
   "repository": "https://github.com/MINDZ-AI-DEV/agent-plugins",
@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "MINDZ",
     "shortDescription": "Job matching and shortlists",
-    "longDescription": "Find jobs and read saved shortlists in your MINDZ workspace. Workspace recruiters and admins can run a new match, generate a shortlist from a completed match, or refresh both without replacing earlier results.",
+    "longDescription": "Find jobs and read saved shortlists in your MINDZ workspace. With recruiter access, draft job descriptions, sync Register rows, prepare job profiles, check candidate imports, review ranked evidence, and generate matches and shortlists.",
     "developerName": "MINDZ",
     "websiteURL": "https://mindz.dev",
     "category": "Productivity",
