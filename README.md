@@ -10,7 +10,10 @@ Install **MINDZ** from the marketplace for the connector and its recruiting skil
 | Inspect requirements or analyze a JD without matching | [Prepare a job profile](plugins/mindz/skills/prepare-job-profile/SKILL.md) |
 | Check a candidate import or locate rows with issues | [Check a candidate registry](plugins/mindz/skills/check-candidate-registry/SKILL.md) |
 | Run a match, generate a shortlist, or track either | [Manage matches](plugins/mindz/skills/manage-matches/SKILL.md) |
+| Preview or run matches for several selected jobs | [Match selected jobs](plugins/mindz/skills/match-selected-jobs/SKILL.md) |
 | See the evidence behind a saved ranking | [Review match evidence](plugins/mindz/skills/review-match-evidence/SKILL.md) |
+| Check one candidate’s saved rank, evidence, and shortlist inclusion | [Explain a candidate’s match](plugins/mindz/skills/explain-match-candidate/SKILL.md) |
+| See what changed between two saved job matches | [Compare saved matches](plugins/mindz/skills/compare-saved-matches/SKILL.md) |
 | Read, download, or publish a saved shortlist | [Read a shortlist](plugins/mindz/skills/read-shortlist/SKILL.md) |
 
 Workspace permissions determine which operations are available.

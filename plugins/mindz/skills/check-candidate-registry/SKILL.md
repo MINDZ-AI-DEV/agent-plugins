@@ -12,3 +12,5 @@ Describe the recorded status and row counts. Workbook totals cover only the reco
 To locate problem rows, call `list_candidate_pool_issues` with that exact `import_id`. Report the worksheet or row location, outcome, and guidance. For a complete list, pass the fields of `nextCursor` (`snapshot_id` and, when present, `after`) with the same import ID until the cursor is null, even after an empty worksheet. A skipped row, a rejected row, and an accepted row flagged for review are different outcomes.
 
 These tools inspect past imports. They do not read the live registry, repair rows, or import candidates, and they are not prerequisites for a match.
+
+For operator follow-up, give the import ID, the page’s snapshot ID, and the issue’s `issueIndex` together with its worksheet or row location. The issue index is not the sheet row number.

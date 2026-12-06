@@ -5,6 +5,8 @@ description: Run a new MINDZ job match, generate a candidate shortlist from a co
 
 # Run a match or generate a shortlist
 
+For a request covering several jobs, use [Match selected jobs](../match-selected-jobs/SKILL.md) to keep the selection and receipts separate.
+
 Use the selected workspace for this chat and account. Pass its UUID when the tool takes `tenant_id`; omit it on workspace-specific connections. Discover a workspace only when the target is unresolved. Use the exact Requisition ID; if only a title is known, [find the job](../find-jobs/SKILL.md) first.
 
 - **Run a match:** Use `start_match`. It reuses the current profile or analyzes the imported JD when needed; no separate analysis is required. Set `generate_shortlist: true` only when the recruiter requests both. A fresh run preserves earlier results.
