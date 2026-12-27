@@ -9,4 +9,4 @@ Pass the recruiter’s brief as `markdown` to `draft_job_description` in the sel
 
 Present `draftMarkdown` for review. Keep `reviewNote` and any suggestions separate from the draft: show the proposed wording and its stated effect on matching without treating it as an approved requirement. If no draft was returned, explain the review note rather than inventing a JD.
 
-Drafting does not publish to a Register, change a job profile, or run a match. Each submission generates anew; if the outcome is uncertain, do not automatically submit the same brief again.
+Drafting does not publish to a job register, change a job profile, or start a match run. Each submission generates anew; if the outcome is uncertain, do not automatically submit the same brief again.

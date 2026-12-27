@@ -6,17 +6,35 @@ Install **MINDZ** from the marketplace for the connector and its recruiting skil
 | --- | --- |
 | Find open jobs or see which need attention | [Find jobs](plugins/mindz/skills/find-jobs/SKILL.md) |
 | Turn a hiring brief into a JD for review | [Draft a job description](plugins/mindz/skills/draft-job-description/SKILL.md) |
-| Find a row in the source Register or import its changes | [Sync a Register job](plugins/mindz/skills/sync-register-job/SKILL.md) |
+| Find a row in a job register, or import its changes or the whole job register | [Sync job register rows](plugins/mindz/skills/sync-job-register/SKILL.md) |
 | Inspect requirements or analyze a JD without matching | [Prepare a job profile](plugins/mindz/skills/prepare-job-profile/SKILL.md) |
-| Check a candidate import or locate rows with issues | [Check a candidate registry](plugins/mindz/skills/check-candidate-registry/SKILL.md) |
+| Check a candidate register import or locate rows with issues | [Check a candidate register](plugins/mindz/skills/check-candidate-register/SKILL.md) |
 | Run a match, generate a shortlist, or track either | [Manage matches](plugins/mindz/skills/manage-matches/SKILL.md) |
 | Preview or run matches for several selected jobs | [Match selected jobs](plugins/mindz/skills/match-selected-jobs/SKILL.md) |
 | See the evidence behind a saved ranking | [Review match evidence](plugins/mindz/skills/review-match-evidence/SKILL.md) |
-| Check one candidate’s saved rank, evidence, and shortlist inclusion | [Explain a candidate’s match](plugins/mindz/skills/explain-match-candidate/SKILL.md) |
+| Check one candidate’s saved rank, evidence, and shortlist inclusion | [Explain a candidate’s ranking in a match run](plugins/mindz/skills/explain-match-run-candidate/SKILL.md) |
 | See what changed between two saved job matches | [Compare saved matches](plugins/mindz/skills/compare-saved-matches/SKILL.md) |
 | Read, download, or publish a saved shortlist | [Read a shortlist](plugins/mindz/skills/read-shortlist/SKILL.md) |
 
 Workspace permissions determine which operations are available.
+
+## Quick install
+
+Copy and paste this prompt into Codex or Claude Code. If your app can’t install plugins from chat, follow the manual instructions below.
+
+```text
+Install the MINDZ plugin from the official marketplace:
+
+https://github.com/MINDZ-AI-DEV/agent-plugins
+
+Use the native plugin marketplace functionality.
+Ensure the bundled skills and MCP connector are installed.
+Reuse an existing installation and authorization if available.
+Guide me through sign-in if necessary.
+
+Verify the connection and tell me which MINDZ account
+is connected and what permissions I have.
+```
 
 **Marketplace URL:** `https://github.com/MINDZ-AI-DEV/agent-plugins`
 
@@ -47,7 +65,7 @@ For web access without the bundled skills, [add a custom MCP server](https://dev
 
 ## Export or publish a saved shortlist
 
-MINDZ exports the same saved shortlist in two formats: **CSV** (`.csv`, the default) for working with rows and columns, and **Markdown** (`.md`) for reading the report with headings, a candidate table, and source links. Neither export reruns the match or generates a new shortlist.
+MINDZ exports the same saved shortlist in two formats: **CSV** (`.csv`, the default) for working with rows and columns, and **Markdown** (`.md`) for reading the shortlist with headings, a candidate table, and source links. Neither export reruns the match or generates a new shortlist.
 
 | What you want | CSV | Markdown |
 | --- | --- | --- |
@@ -56,7 +74,7 @@ MINDZ exports the same saved shortlist in two formats: **CSV** (`.csv`, the defa
 | Upload the original to Drive | “Save the CSV in My Drive.” It stays a `.csv`, not a spreadsheet. | “Save the Markdown in My Drive.” It stays a `.md` file that [Google Docs can edit in place](https://support.google.com/docs/answer/18289341?hl=en). |
 | Create a native Google file | “Create a Google Sheet from the shortlist.” Ranks and scores are numbers; IDs and notes stay text. To replace a shortlist in an existing Sheet, specify the tab and range to replace. | “Convert the shortlist to a native Google Doc.” This creates a Docs file rather than uploading the `.md` file. |
 
-Ask for both the original and the native Google file if you want both. For a custom Doc or Sheet, you can also name the saved fields you need, such as rank, score, and source links. If you’ve edited the report, provide that file or its Drive link so the plugin uses your reviewed copy instead of exporting the generated version again.
+Ask for both the original and the native Google file if you want both. For a custom Doc or Sheet, you can also name the saved fields you need, such as rank, score, and source links. If you’ve edited the shortlist, provide that file or its Drive link so the plugin uses your reviewed copy instead of exporting the generated version again.
 
 Local downloads don’t require Google. If your client can’t save the file directly, ask for a download link and open it while signed in to MINDZ.
 
