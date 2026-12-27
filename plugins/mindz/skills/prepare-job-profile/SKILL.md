@@ -13,4 +13,6 @@ The receipt’s `jobRevisionId` and `jobProfileRevisionId` identify the job and 
 
 If asked to inspect the source row, pass the receipt’s `jobRegisterId` and `requisitionId` directly to `get_job_register_row` as `job_register_id` and `requisition_id`.
 
+For a readiness check, explain the next step without taking it. If an open job has no saved profile, a match can analyze a supported imported JD. If the profile is incomplete or unsupported, point out what needs review instead of recommending a run.
+
 If the recruiter wants a [match](../manage-matches/SKILL.md), use `start_match_run` directly: it can analyze the imported JD if needed. Do not routinely run a separate analysis or sync first.

@@ -15,4 +15,4 @@ If the response is lost or the sync is pending, check `get_job_register_sync` wi
 
 Once `status` is `complete`, use the first completed page or start from the beginning with an `outcome` filter. Pass each `nextCursor` as `after` until it is `null`, keeping the same filter even across empty pages. Summarize actual row outcomes: completion alone does not mean a job was updated. Missing rows are reported, not removed.
 
-Sync copies the mapped fields into MINDZ, and every synced job stays active. It does not edit the job register, analyze the JD, or start a match run. Follow the receipt’s guidance if a row needs attention.
+Sync copies the mapped fields into MINDZ, and every synced job stays active. It does not edit the job register, analyze the JD, or start a match run. For a successfully imported job, offer to [check its requirements](../prepare-job-profile/SKILL.md) using the same Requisition ID. For a row needing attention, follow the receipt’s guidance instead.

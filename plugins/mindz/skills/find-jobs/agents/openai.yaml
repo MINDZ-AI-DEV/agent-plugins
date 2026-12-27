@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find jobs"
+  short_description: "Find open jobs and see which need attention"
+  default_prompt: "Use $find-jobs to show my open jobs and flag any that need attention."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain a ranking"
+  short_description: "Check one candidate’s rank and shortlist inclusion"
+  default_prompt: "Use $explain-match-run-candidate to explain this candidate’s saved ranking using the recorded evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check candidate imports"
+  short_description: "Review import status, row counts and issues"
+  default_prompt: "Use $check-candidate-register to summarize the latest candidate imports and flag issues."

@@ -13,6 +13,8 @@ In the selected workspace, choose the read that answers the question:
 
 Describe the recorded status and row counts. Workbook totals cover only the recorded worksheets; note whether `rowTotalsFinal` is true. Unknown counts are not zero, and accepted rows are not a count of matchable candidates.
 
+If a summary shows rows needing attention, offer to locate them in that import. Fetch the issue pages only when the user wants those details.
+
 To locate problem rows, call `list_candidate_register_import_issues` with that exact `import_id`. Report the worksheet or row location, outcome, and guidance. For a complete list, pass `nextCursor` as `after` with the same import ID until the cursor is null, even after an empty worksheet. A skipped row, a rejected row, and an accepted row flagged for review are different outcomes.
 
 These tools inspect past imports. They do not read the live candidate register, repair rows, or import candidates, and they are not prerequisites for a match.

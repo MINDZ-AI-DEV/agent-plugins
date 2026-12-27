@@ -1,0 +1,4 @@
+interface:
+  display_name: "Set up MINDZ"
+  short_description: "Check your account, workspace and permissions"
+  default_prompt: "Use $setup to show which MINDZ account is connected and what I can do in my workspace."

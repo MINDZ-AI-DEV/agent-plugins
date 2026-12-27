@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draft a job description"
+  short_description: "Turn a hiring brief into a draft for review"
+  default_prompt: "Use $draft-job-description to turn my hiring brief into a draft for review."
