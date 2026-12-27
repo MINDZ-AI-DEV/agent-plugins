@@ -4,7 +4,7 @@
   "version": "0.1.6",
   "description": "Draft job descriptions, sync jobs, check candidate register imports, review match evidence, and generate or export shortlists in MINDZ.",
   "author": { "name": "MINDZ", "url": "https://github.com/MINDZ-AI-DEV" },
-  "homepage": "https://mindz.dev",
+  "homepage": "https://github.com/MINDZ-AI-DEV/agent-plugins#get-started",
   "repository": "https://github.com/MINDZ-AI-DEV/agent-plugins",
   "keywords": ["recruiting", "job-matching", "shortlists"]
 }

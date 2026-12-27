@@ -1,4 +1,4 @@
 interface:
   display_name: "Review and sync jobs"
-  short_description: "Preview changes or sync one job or a whole register"
-  default_prompt: "Use $sync-job-register to preview the register row for this job without importing it."
+  short_description: "Find unimported jobs, preview changes or sync a register"
+  default_prompt: "Use $sync-job-register to help me find a live register row and preview it without importing it."

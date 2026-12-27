@@ -1,15 +1,19 @@
 ---
 name: read-shortlist
-description: Read or download a generated MINDZ shortlist, or publish a generated or recruiter-reviewed copy.
+description: List saved MINDZ shortlist versions or show, download or publish a report, including “send me the report” and requests for a recruiter-reviewed copy.
 ---
 
 # Read a shortlist
 
+For “can I export or publish from this chat?” without a request to do so, [check capabilities](../setup/SKILL.md#can-i-do-this-here) without fetching a report or creating a file.
+
 Keep the workspace from the job lookup, even on a later turn in the same chat and account. If the tool takes `tenant_id`, use that selected UUID or the one the recruiter explicitly requests. Follow the connector's workspace discovery instructions only if the target is unresolved. A workspace-specific connection needs neither discovery nor a tenant argument.
+
+For “send me the report” with no clear destination, ask whether to show it in chat, download it locally or save it to Google. Don’t assume permission to publish or share. If the destination is already clear, use it.
 
 If the recruiter asks for a reviewed, edited or previously shared shortlist, use the specific local file or Drive copy they identify. If you cannot locate or access it, ask for its path or link. Do not substitute a MINDZ export: it contains the generated shortlist, not edits made after download.
 
-For a generated shortlist, use the exact Requisition ID if supplied. For a title or partial ID, use `list_jobs` in the selected workspace to resolve it. Follow the search cursor as needed to disambiguate; if several jobs match, show their titles and IDs and ask which one they mean.
+For a generated shortlist, reuse the exact Requisition ID or [choose a saved job](../find-jobs/SKILL.md#choose-a-saved-job). For a list or a choice, go to [saved versions](#saved-versions). For a single report with no version specified, offer the latest saved shortlist. Don’t generate, download or publish anything just because the skill was opened.
 
 For `list_shortlists`, pair the page’s `requisitionId` and `matchRunId` with the selected item’s `shortlistId` and `version`. If a match receipt, shortlist receipt or export already includes a version, use all four top-level fields in `structuredContent`. To switch between CSV and Markdown, change only `format`. Reuse the same IDs and version without parsing links or listing history again. If that version is no longer available, say so; do not retry without it.
 
@@ -25,12 +29,18 @@ After showing a saved shortlist, you can offer the same version as a CSV for spr
 
 For a previous version or a shortlist by date, reuse its pinned link if known. If the link format is no longer supported, request fresh links with `get_shortlist_export` in the same workspace. Preserve the original `requisition_id`, `match_run_id`, `shortlist_id`, `format` and exact `version`. Use the returned `url` in a signed-in browser or pass the new `resourceUri` unchanged to `resources/read` on that connection.
 
-If you still need to identify the version:
+## Saved versions
 
 - **Specific match run:** Use `list_shortlists` only for that `match_run_id`.
 - **Job-wide history:** Page through `list_match_runs` and call `list_shortlists` for each run. The job’s latest link does not tell you which other runs have saved shortlists.
 
-Follow each list’s own `nextCursor` as `after` until null, even after an empty page. Compare `generatedAt` across the results, not run or page order. Flag gaps from `unavailable` entries. A saved version does not prove it was shared or reviewed.
+Follow each list’s own `nextCursor` as `after` until null, even after an empty page. Flag gaps from `unavailable` entries. A saved version does not prove it was shared or reviewed.
+
+Number reports newest first by `generatedAt`, not run or page order. Show each report’s generation time and its match’s `createdAt` and ID. Flag reports based on an earlier run even if they were generated most recently. Compare with the first run in the job’s newest-first history or `get_job`’s `workflow.latestMatchRun` for a single-run lookup.
+
+Listing versions stops before fetching candidate details or exporting. For “download 2”, use the IDs and exact `version` from the displayed choice with `get_shortlist_export`; for “show 2”, use them with `get_shortlist`. Don’t recalculate the number from a fresh search.
+
+## Export a report
 
 Choose the handoff the recruiter asked for. A version pins the shortlist data, not its formatting. If the recruiter needs the exact bytes of an earlier export, use the downloaded file: the CSV or Markdown renderer may have changed.
 

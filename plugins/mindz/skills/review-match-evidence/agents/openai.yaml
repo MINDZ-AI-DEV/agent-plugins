@@ -1,4 +1,4 @@
 interface:
   display_name: "Review match evidence"
-  short_description: "Inspect saved rankings, evidence and gaps"
-  default_prompt: "Use $review-match-evidence to show the recorded evidence and gaps for the top ranks in this match."
+  short_description: "Compare candidates and inspect saved rankings and gaps"
+  default_prompt: "Use $review-match-evidence to help me choose a saved match and review the evidence and gaps for its top three ranks."

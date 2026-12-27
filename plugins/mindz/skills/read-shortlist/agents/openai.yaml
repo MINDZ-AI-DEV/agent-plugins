@@ -1,4 +1,4 @@
 interface:
   display_name: "Read a shortlist"
-  short_description: "View, export or publish a saved shortlist"
-  default_prompt: "Use $read-shortlist to show the latest saved shortlist for this job without generating a new one."
+  short_description: "Choose a saved shortlist to view, export or publish"
+  default_prompt: "Use $read-shortlist to help me choose a job and show its latest saved shortlist without generating a new one."

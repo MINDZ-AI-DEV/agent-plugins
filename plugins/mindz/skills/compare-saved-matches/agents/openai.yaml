@@ -1,4 +1,4 @@
 interface:
   display_name: "Compare saved matches"
   short_description: "See what changed between two saved job matches"
-  default_prompt: "Use $compare-saved-matches to compare the last two completed matches for this job."
+  default_prompt: "Use $compare-saved-matches to help me choose a job and compare its last two completed matches."

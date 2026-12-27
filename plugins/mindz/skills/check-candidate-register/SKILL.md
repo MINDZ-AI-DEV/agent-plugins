@@ -1,6 +1,6 @@
 ---
 name: check-candidate-register
-description: List MINDZ candidate registers, check current or earlier imports, summarize row counts, or locate worksheet rows with import issues.
+description: Check how up to date MINDZ candidate imports are, list candidate registers, summarize current or earlier imports, or locate worksheet rows with issues.
 ---
 
 # Check a candidate register import
@@ -11,7 +11,9 @@ In the selected workspace, choose the read that answers the question:
 - **Earlier attempts:** Use `list_candidate_register_imports` with the register’s `candidate_register_id`. Results are newest first. For either list, pass `nextCursor` as `after` until null when a complete list is needed.
 - **One attempt or a follow-up:** Pass the original `importId` as `import_id` to `get_candidate_register_import`. Do not substitute a newer import.
 
-Describe the recorded status and row counts. Workbook totals cover only the recorded worksheets; note whether `rowTotalsFinal` is true. Unknown counts are not zero, and accepted rows are not a count of matchable candidates.
+For “are our candidates up to date?”, show each register’s latest recorded attempt, its status and when it finished (or when it started if unfinished). A missing or failed attempt doesn’t establish the last successful import. Don’t claim the live source is unchanged.
+
+Summarize row counts. Workbook totals cover only the recorded worksheets; note whether `rowTotalsFinal` is true. Unknown counts are not zero, and accepted rows are not a count of matchable candidates.
 
 If a summary shows rows needing attention, offer to locate them in that import. Fetch the issue pages only when the user wants those details.
 
