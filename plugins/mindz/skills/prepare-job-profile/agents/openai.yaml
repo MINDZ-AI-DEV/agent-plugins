@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check job readiness"
+  short_description: "Review requirements or analyze a job description"
+  default_prompt: "Use $prepare-job-profile to help me choose a job and check its requirements and readiness for matching."

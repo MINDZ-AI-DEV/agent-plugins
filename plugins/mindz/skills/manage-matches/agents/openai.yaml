@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manage matches"
+  short_description: "Track a match, run one or generate a shortlist"
+  default_prompt: "Use $manage-matches to help me choose a job and check its latest match and shortlist status."

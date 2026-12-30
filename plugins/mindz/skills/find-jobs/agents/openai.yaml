@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find jobs"
+  short_description: "Find jobs, review rematches and draft recruiting updates"
+  default_prompt: "Use $find-jobs to show my open jobs and flag any that need attention."

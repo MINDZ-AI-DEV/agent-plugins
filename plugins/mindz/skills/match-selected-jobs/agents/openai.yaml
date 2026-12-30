@@ -1,0 +1,4 @@
+interface:
+  display_name: "Match selected jobs"
+  short_description: "Preview or run matches across multiple jobs"
+  default_prompt: "Use $match-selected-jobs to preview matches for my open jobs without starting them."

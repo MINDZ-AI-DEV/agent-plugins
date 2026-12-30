@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain a ranking"
+  short_description: "Explain a candidate’s rank or prepare interview questions"
+  default_prompt: "Use $explain-match-run-candidate to help me select a job, saved match and candidate, then explain the ranking."

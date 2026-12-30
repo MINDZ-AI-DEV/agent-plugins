@@ -1,25 +1,27 @@
 {
   "name": "mindz",
-  "version": "0.1.5",
-  "description": "Draft job descriptions, sync jobs, check registry imports, review match evidence, and generate or export shortlists in MINDZ.",
+  "version": "0.1.6",
+  "description": "Draft job descriptions, sync jobs, check candidate register imports, review match evidence, and generate or export shortlists in MINDZ.",
   "author": { "name": "MINDZ", "url": "https://github.com/MINDZ-AI-DEV" },
   "homepage": "https://mindz.dev",
   "repository": "https://github.com/MINDZ-AI-DEV/agent-plugins",
   "keywords": ["recruiting", "job-matching", "shortlists"],
   "skills": "./skills/",
+  "onboardingSkill": "./skills/setup/SKILL.md",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "MINDZ",
     "shortDescription": "Job matching and shortlists",
-    "longDescription": "Find jobs and read saved shortlists in your MINDZ workspace. With recruiter access, draft job descriptions, sync Register rows, prepare job profiles, check candidate imports, review ranked evidence, and generate matches and shortlists.",
+    "longDescription": "Find jobs and read saved shortlists in your MINDZ workspace. With recruiter access, draft job descriptions, sync job register rows, prepare job profiles, check candidate register imports, review ranked evidence, start match runs, and generate shortlists.",
     "developerName": "MINDZ",
     "websiteURL": "https://mindz.dev",
+    "supportURL": "https://github.com/MINDZ-AI-DEV/agent-plugins#troubleshooting",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],
     "defaultPrompt": [
-      "Show open jobs in my workspace.",
-      "Show the latest saved shortlist for a job.",
-      "Help me check the latest match for a job."
+      "Show my open jobs and highlight which need attention.",
+      "Help me choose a job and review its saved shortlist.",
+      "What can I do in my MINDZ workspace?"
     ]
   }
 }
