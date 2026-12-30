@@ -107,7 +107,7 @@ Use plain language or pick a skill directly:
 
 ### Keep a recruiting conversation
 
-Use one chat per workspace or requisition. In [Codex CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli#rename-the-current-chat-with-rename) or [Claude Code](https://code.claude.com/docs/en/commands), use `/rename` to name it **REQ-123 — Backend Engineer** and `/resume` to return to it. In a new chat, name the workspace and job again if needed.
+Use one chat per workspace or job. In [Codex CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli#rename-the-current-chat-with-rename) or [Claude Code](https://code.claude.com/docs/en/commands), use `/rename` to name it **REQ-123 — Backend Engineer** and `/resume` to return to it. In a new chat, name the workspace and job again if needed.
 
 In Codex CLI, open [`/presets`](https://learn.chatgpt.com/docs/developer-commands?surface=cli#reuse-prompts-and-commands-with-presets) and press **n** to save a frequent request, such as **“Show open MINDZ jobs that need attention.”** Open `/presets` and press its number to run it. Save the prompt, not a particular candidate’s details.
 
@@ -152,7 +152,7 @@ For these follow-ups, choose the skill explicitly if your assistant needs a hint
 | --- | --- | --- |
 | Can I create a Google Sheet from a saved shortlist in this chat? Don’t create one. | `$setup` | `/mindz:setup` |
 | Apply suggestions 1 and 3 to the JD. Show me what changed and leave the rest as is. | `$draft-job-description` | `/mindz:draft-job-description` |
-| Which Backend requisitions in the live job register haven’t been imported? Don’t sync anything. | `$sync-job-register` | `/mindz:sync-job-register` |
+| Which Backend jobs in the live job register haven’t been imported? Don’t sync anything. | `$sync-job-register` | `/mindz:sync-job-register` |
 | List saved reports for REQ-123 and flag any based on an older match. | `$read-shortlist` | `/mindz:read-shortlist` |
 | Compare candidates 2 and 5 against the requirements for this job. | `$review-match-evidence` | `/mindz:review-match-evidence` |
 | Draft interview questions to clarify gaps in candidate 3’s evidence. | `$explain-match-run-candidate` | `/mindz:explain-match-run-candidate` |
@@ -169,7 +169,7 @@ When you want to make a change, specify the scope. For example:
 
 ### Resume pending work
 
-In the same chat, ask **“Has that finished?”** In a new chat, paste the status request from your receipt. It identifies the workspace, job and original operation so you can check it even after a newer run starts. For a separately requested shortlist, keep both the match and shortlist IDs.
+In the same chat, ask **“Has that finished?”** In a new chat, paste the status request from your receipt. It identifies the workspace, job and original operation so you can check it even after a newer run starts. For a separately requested shortlist, keep both the match run and shortlist IDs.
 
 For a one-time watch, ask in the chat with the receipt:
 

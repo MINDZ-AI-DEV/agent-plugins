@@ -1,6 +1,6 @@
 ---
 name: sync-job-register
-description: Find live MINDZ job register rows, identify requisitions missing from the workspace, preview a row or sync selected jobs or the whole register.
+description: Find live MINDZ job register rows, identify jobs missing from the workspace, preview a row or sync selected jobs or the whole register.
 ---
 
 # Find or sync job register rows
