@@ -17,9 +17,11 @@ Match by `jobRegisterId` and exact `requisitionId`, not title. Check unmatched I
 
 ## Sync jobs
 
-For each job the recruiter asks to sync, check `get_job_register_row` first. Submit only ready rows, each with its exact `requisition_id`. Omit `requisition_id` only when the recruiter asks to sync the whole job register: that imports every row, including other people’s edits. Call `start_job_register_sync` with the job register ID and a fresh UUID as `sync_id` per submission. Keep each receipt.
+For each job the recruiter asks to sync, check `get_job_register_row` first. Submit only ready rows, each with its exact `requisition_id`. Omit `requisition_id` only when the recruiter asks to sync the whole job register: that imports every row, including other people’s edits. Call `start_job_register_sync` with the job register ID and a fresh UUID as `sync_id` for each new sync. Keep each receipt.
 
-If the response is lost or the sync is pending, check `get_job_register_sync` with the same job register and sync ID, without `outcome` or `after`. While pending, recheck at intervals even if `nextCursor` is `null`. If still pending when you stop, return the receipt and put the status request alone in a fenced text block naming the workspace, job register ID and sync ID. Retry only with the original sync ID and the same `requisition_id`, or its absence.
+If the response is lost or the sync is pending, check `get_job_register_sync` with the same job register and sync ID, without `outcome` or `after`. While pending, recheck at intervals even if `nextCursor` is `null`. If still pending when you stop, return the receipt and put the status request alone in a fenced text block naming the workspace, job register ID and sync ID.
+
+Follow the tool’s recovery instructions. For an authorized retry, keep the original scope (same `requisition_id` or whole register) and reuse the original sync ID unless the tool explicitly requires a new one.
 
 Once `status` is `complete`, use the first completed page or start from the beginning with an `outcome` filter. Pass each `nextCursor` as `after` until it is `null`, keeping the same filter even across empty pages. Summarize actual row outcomes: completion alone does not mean a job was updated. Missing rows are reported, not removed.
 
