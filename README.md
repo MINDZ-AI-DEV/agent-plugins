@@ -167,6 +167,15 @@ When you want to make a change, specify the scope. For example:
 - “Analyze the job description for REQ-123 without matching” prepares the profile. A new match can also do this when needed.
 - “Run a new match for REQ-123 and generate a shortlist” starts both. “Generate a shortlist from this completed match” reuses the saved run.
 
+### Set up registers
+
+Ask **“List our job and candidate registers with links.”** Use the links for inspection. To configure a register as a workspace admin, provide the original Google Drive or Sheets link and specify the worksheet selection.
+
+- [Candidate register](plugins/mindz/skills/check-candidate-register/SKILL.md#configure-a-register): “Create a candidate register named Hiring from the Applicants tab in this workbook.” You can also select all tabs. Saving the selection doesn’t check file access or import candidates. Ask to [preview a proposed or saved selection](plugins/mindz/skills/check-candidate-register/SKILL.md#preview-or-sync-a-register) or, separately, to sync it as a workspace admin.
+- [Job register](plugins/mindz/skills/sync-job-register/SKILL.md#preview-or-configure-a-register): “Preview a new register called Hiring using the Openings tab. Map Requisition ID to Req ID, title to Role, job description URL to JD Link and status to Status. Don’t save yet.” Ask to save the setup when ready. Sync jobs separately.
+
+To change an existing register, give its ID. Several registers can share a name or file. Changes affect future imports, not saved records. [Choosing your Drive account](plugins/mindz/skills/sync-job-register/SKILL.md#choose-a-personal-drive-account) affects only your own reads, not other workspace members.
+
 ### Resume pending work
 
 In the same chat, ask **“Has that finished?”** In a new chat, paste the status request from your receipt. It identifies the workspace, job and original operation so you can check it even after a newer run starts. For a separately requested shortlist, keep both the match run and shortlist IDs.

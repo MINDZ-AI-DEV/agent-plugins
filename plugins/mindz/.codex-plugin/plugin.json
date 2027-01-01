@@ -12,7 +12,7 @@
   "interface": {
     "displayName": "MINDZ",
     "shortDescription": "Job matching and shortlists",
-    "longDescription": "Find jobs and read saved shortlists in your MINDZ workspace. With recruiter access, draft job descriptions, sync job register rows, prepare job profiles, check candidate register imports, review ranked evidence, start match runs, and generate shortlists.",
+    "longDescription": "Find jobs and read saved shortlists in your MINDZ workspace. With recruiter access, draft job descriptions, sync job register rows, prepare job profiles, check candidate register imports, review ranked evidence, start match runs, and generate shortlists. Workspace admins can also configure both registers and sync candidates.",
     "developerName": "MINDZ",
     "websiteURL": "https://mindz.dev",
     "supportURL": "https://github.com/MINDZ-AI-DEV/agent-plugins#troubleshooting",
