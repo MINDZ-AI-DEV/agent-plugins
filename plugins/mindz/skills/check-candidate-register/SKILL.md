@@ -5,7 +5,9 @@ description: Search, inspect or sync live candidate rows, manage MINDZ candidate
 
 # Candidate registers
 
-To list registers in the selected workspace, use `list_candidate_registers`, optionally filtered by `candidate_register_id`. Show the name, `candidateRegisterId` and inspection link (`url`) when available. For a complete list, follow `nextCursor` as `after` until null.
+Use `list_candidate_registers` in the selected workspace. Filter by `candidate_register_id` for one register or by `url` when given a Drive link. Show the name, `candidateRegisterId` and inspection link (`url`) when available.
+
+For a Drive link or a complete list, keep the same filter and pass `nextCursor` as `after` until null, even after an empty page. Several registers can use one file. Resolve any ambiguity before selecting one.
 
 For uploads (`type: "upload"`) or disabled registers (`disabledAt` is set), you can check import history. Refer changes and new imports to an operator.
 

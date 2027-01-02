@@ -5,7 +5,11 @@ description: List, preview or configure MINDZ job registers, choose a Drive acco
 
 # Job registers
 
-Work in the selected workspace. Use the specified job register ID or the saved job’s `jobRegisterId` from `list_jobs` or `get_job`. Use `list_job_registers` with `job_register_id` for one register, or follow `nextCursor` as `after` to list more. Show the name, ID and inspection link (`url`) when available. Resolve ambiguous sources before acting. For `type: "upload"`, use `list_jobs` for saved jobs; live reads and sync require Drive.
+Use `list_job_registers` in the selected workspace. Filter by `job_register_id` for one register or by `url` when given a Drive link. Use the specified ID or the saved job’s `jobRegisterId` from `list_jobs` or `get_job`. Show the name, `jobRegisterId` and inspection link (`url`) when available.
+
+For a Drive link or a complete list, keep the same filter and pass `nextCursor` as `after` until null, even after an empty page. Several registers can use one file. Resolve any ambiguity before selecting one.
+
+For `type: "upload"`, use `list_jobs` for saved jobs; live reads and sync require Drive.
 
 ## Preview or configure a register
 
@@ -18,7 +22,7 @@ Select one worksheet by `sheet_id`, exact `sheet_name` or native Sheets `gid`. W
 
 Preview shows the resolved `mapping`. Standard headers are inferred. Override unclear columns with exact names (`requisition_id`, `title`, `document_url`, optional `status`). Check duplicate Requisition IDs across tabs.
 
-Saving replaces the entire setup, even for a one-column edit. Before editing, use `get_job_register_configuration` and preserve unchanged settings, including the tab, range and optional mappings. Pass `requisitionId` and `documentUrl` as `requisition_id` and `document_url`. Ask if anything is missing.
+Saving replaces the entire setup, even for a one-column edit. Before editing, use `get_job_register_configuration` and preserve unchanged settings, including the tab, range and optional mappings. Copy `format` only if returned by the saved configuration, never from preview: omission means automatic detection. Pass `requisitionId` and `documentUrl` as `requisition_id` and `document_url`. Ask if anything is missing.
 
 - **Check only:** `preview_job_register` checks the mapping without saving or opening linked JDs. Keep the same setup and account. Page through rows with `nextCursor` as `after`. For missing jobs, replace `after` with `missing_after` using `nextMissingCursor`. Never send both. A null `missing` is not an empty list.
 - **Save only when requested:** `configure_job_register` validates and saves the shared setup for future syncs. Return the register ID. Neither operation imports jobs.
