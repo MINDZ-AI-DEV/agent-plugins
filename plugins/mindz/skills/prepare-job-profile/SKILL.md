@@ -1,13 +1,24 @@
 ---
 name: prepare-job-profile
-description: Check a saved MINDZ job’s requirements and profile readiness, or analyze its imported job description without matching candidates.
+description: Check a saved MINDZ job’s requirements, profile readiness or analysis status, or analyze its imported job description without matching candidates.
 ---
 
 # Check or prepare a job profile
 
-Use the selected workspace and exact Requisition ID, or [choose a saved job](../find-jobs/SKILL.md#choose-a-saved-job). For “is this ready to match?” or “what are the requirements?”, read `get_job`. Report `workflow.profileReadiness` and distinguish mapped job register requirements from the analyzed profile. Reading readiness does not require starting analysis.
+Use the selected workspace and exact Requisition ID, or [choose a saved job](../find-jobs/SKILL.md#choose-a-saved-job). For requirements or readiness, read `get_job`. Distinguish mapped job register requirements from the analyzed profile.
 
-When asked to analyze a saved open job without running a match, call `start_job_analysis` with the Requisition ID and a new UUID as `analysis_id`. This is also the preparation step when the JD contents changed at the same document URL. The service can reuse an unchanged profile. Track the same job and analysis ID with `get_job_analysis`. Follow the receipt if analysis does not complete; a lost response is not a new request.
+## Check match readiness
+
+For a fresh match, check both fields in `get_job` → `workflow`. A preview never starts work.
+
+- `profileReadiness`: `ready` means the profile can be scored. For `no_saved_profile` or `extraction_unavailable`, a fresh run can analyze a supported imported JD automatically. For `closed`, `incomplete` or `unsupported`, explain the blocker and stop for that job.
+- `nextMatch`: report any `candidateRegisterId` restriction. Only explicit `null` means all eligible registers. If `status` is `unavailable`, report `detail` even for a ready profile. If scope is unavailable or absent, don’t start a fresh run.
+
+## Check or start an analysis
+
+To check an existing analysis, use `get_job_analysis` with the original Requisition ID and analysis ID. This only requires `readJobs`. Follow the receipt’s guidance.
+
+When asked to analyze a saved open job without running a match, call `start_job_analysis` with the Requisition ID and a new UUID as `analysis_id`. This requires `startJobAnalysis`. Use the same operation when the JD contents changed at the same document URL. The service can reuse an unchanged profile. A lost response is not a new request.
 
 If still pending, put the status request alone in a fenced text block with the workspace, Requisition ID and analysis ID. Resume with `get_job_analysis`, not another analysis.
 
@@ -15,6 +26,4 @@ The receipt’s `jobRevisionId` and `jobProfileRevisionId` identify the job and 
 
 If asked to inspect the source row, pass the receipt’s `jobRegisterId` and `requisitionId` directly to `get_job_register_row` as `job_register_id` and `requisition_id`.
 
-For a readiness check, explain the next step without taking it. If an open job has no saved profile, a match can analyze a supported imported JD. If the profile is incomplete or unsupported, point out what needs review instead of recommending a run.
-
-If the recruiter wants a [match](../manage-matches/SKILL.md), use `start_match_run` directly: it can analyze the imported JD if needed. Do not routinely run a separate analysis or sync first.
+If the recruiter wants a match, follow the [single-job match workflow](../manage-matches/SKILL.md), including the candidate scope check. A separate analysis or sync is not required.

@@ -13,7 +13,7 @@ For `type: "upload"`, use `list_jobs` for saved jobs; live reads and sync requir
 
 ## Preview or configure a register
 
-Workspace admins with `configureJobRegister` can preview a saved register with just its `job_register_id`. For a proposal, supply the original Drive `url` (not the inspection link) and any worksheet selection or `mapping` overrides. Ask for `name` only when saving.
+Preview and save require `configureJobRegister`. Preview a saved register with just its `job_register_id`. For a proposal, supply the original Drive `url` (not the inspection link) and any worksheet selection or `mapping` overrides. Ask for `name` only when saving.
 
 - **Create:** Omit `job_register_id` on both preview and save. MINDZ assigns the ID on save, even for the same file. If confirmation is lost, check the list and saved configuration before trying again.
 - **Edit:** Include the saved `job_register_id` on both preview and save and keep the same Drive file.
@@ -29,7 +29,7 @@ Saving replaces the entire setup, even for a one-column edit. Before editing, us
 
 ## Choose a personal Drive account
 
-Let MINDZ use the saved or sole account automatically. If a choice is needed, call `list_drive_accounts` and ask which to use. For a preview, pass `drive_account_id` directly to `preview_job_register` for this check only.
+Live reads and a personal Drive choice use `readJobRegisterRows`. Let MINDZ use the saved or sole account. If a choice is needed, call `list_drive_accounts` and ask which to use. For a preview, pass `drive_account_id` directly to `preview_job_register` for this check only.
 
 Only with approval to save the choice for future register and linked JD reads, call `configure_job_register_account` with the saved `job_register_id` and the chosen `driveAccountId` as `drive_account_id`. Saving doesn’t verify file access or affect other users.
 
@@ -51,12 +51,12 @@ For the latest status, use `latestImport` from the register list. It may predate
 
 If the submission response is lost, check history before resubmitting. Match `mode: "sync"`, `startedAt` and the original `requisitionId` (null for the whole register). History includes operator syncs and doesn't identify the initiator. If unsure, show the possible attempts and ask. Never retry an operator import as a sync.
 
-For each job the recruiter asks to sync, check `get_job_register_row` first. Submit only ready rows, each with its exact `requisition_id`. Supply the row selector to sync one row. Omit it only when the user explicitly requests synchronization of the entire register. A full sync includes other people’s edits. Call `start_job_register_sync` with the job register ID. Keep the returned `importId` for each sync.
+For each job the recruiter asks to sync, check `get_job_register_row` first. Submit only ready rows, each with its exact `requisition_id`. One row requires `syncJobRegisterRow`. Omit the row selector only for an explicitly requested full sync (`syncJobRegister`), which includes other people’s edits. Call `start_job_register_sync` with the job register ID. Keep the returned `importId` for each sync.
 
-For a pending sync, check `get_job_register_import` without `outcome` or `after`. While pending, recheck at intervals even if `nextCursor` is `null`. If still pending when you stop, return the receipt and put the status request alone in a fenced text block naming the workspace and import ID.
+For a pending sync, check `get_job_register_import` without `requisition_id`, `outcome` or `after`. While pending, recheck at intervals even if `nextCursor` is `null`. If still pending when you stop, return the receipt and put the status request alone in a fenced text block naming the workspace and import ID.
 
 Do not automatically resubmit: another sync can repeat work. For an authorized new attempt, keep the original job register and scope (same `requisition_id` or whole register).
 
-Once `status` is `complete` or `failed`, read from the first page of that final status. Pass each `nextCursor` as `after` until it is `null`, keeping the same `outcome` filter if used. Report row outcomes separately from the overall status: a completed import can have failed rows, and a failed import can have saved jobs. Missing rows are reported, not removed.
+Once `status` is `complete` or `failed`, read from the first page of that final status. Filter by `requisition_id` or `outcome` for specific rows only; neither filter changes the original scope or status. Pass each `nextCursor` as `after` until it is `null`, keeping both filters unchanged. Report row outcomes separately from the overall status: a completed import can have failed rows, and a failed import can have saved jobs. Missing rows are reported, not removed.
 
 Sync copies the mapped fields into MINDZ, and every synced job stays active. It does not edit the job register, analyze the JD, or start a match run. If analysis was requested, [prepare the job profile](../prepare-job-profile/SKILL.md) separately after that job succeeds. Otherwise offer to [check its requirements](../prepare-job-profile/SKILL.md) using the same Requisition ID. For a row needing attention, follow the receipt’s guidance instead.

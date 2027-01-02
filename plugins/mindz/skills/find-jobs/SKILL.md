@@ -9,7 +9,7 @@ Use the workspace UUID selected in this chat for the current account, or the one
 
 For a job list, call `list_jobs` directly. Pass `status: "active"` for open jobs and `q` for a title or Requisition ID. Number the results and show each Requisition ID, title when available and status. Keep the same filters when passing `nextCursor` as `after`; don’t present a partial page as the full result. An access error is not an empty result or a reason to search another workspace.
 
-If a completed title or ID search finds nothing, name any filters and offer to [search the live job register](../sync-job-register/SKILL.md) with the same query unless `syncJobRegister` is known to be unavailable. Don’t assume the job is missing from the register or sync it.
+If a completed title or ID search finds nothing, name any filters and offer to [search the live job register](../sync-job-register/SKILL.md) with the same query unless `readJobRegisterRows` is known to be unavailable. Don’t assume the job is missing from the register or sync it.
 
 ## Choose a saved job
 
