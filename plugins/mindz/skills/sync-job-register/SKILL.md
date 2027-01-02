@@ -5,20 +5,22 @@ description: List, preview or configure MINDZ job registers, choose a Drive acco
 
 # Job registers
 
-Work in the selected workspace. Use the specified job register ID or the saved job’s `jobRegisterId` from `list_jobs` or `get_job`. To list or identify registers, use `list_job_registers` and follow `nextCursor` as `after` for more. Show the name, ID and inspection link (`url`) when available. Resolve ambiguous sources before acting. For `type: "upload"`, use `list_jobs` for saved jobs; live reads and sync require Drive.
+Work in the selected workspace. Use the specified job register ID or the saved job’s `jobRegisterId` from `list_jobs` or `get_job`. Use `list_job_registers` with `job_register_id` for one register, or follow `nextCursor` as `after` to list more. Show the name, ID and inspection link (`url`) when available. Resolve ambiguous sources before acting. For `type: "upload"`, use `list_jobs` for saved jobs; live reads and sync require Drive.
 
 ## Preview or configure a register
 
-Workspace admins with `configureJobRegister` can preview a saved register with just its `job_register_id`. For a proposal, supply `name`, the original Drive `url` (not the inspection link), worksheet selection and `mapping`.
+Workspace admins with `configureJobRegister` can preview a saved register with just its `job_register_id`. For a proposal, supply the original Drive `url` (not the inspection link) and any worksheet selection or `mapping` overrides. Ask for `name` only when saving.
 
 - **Create:** Omit `job_register_id` on both preview and save. MINDZ assigns the ID on save, even for the same file. If confirmation is lost, check the list and saved configuration before trying again.
 - **Edit:** Include the saved `job_register_id` on both preview and save and keep the same Drive file.
 
-Select one worksheet by `sheet_id`, exact `sheet_name` or native Sheets `gid`. Omit selectors for CSV. A Sheets `range` excludes the tab name. Map `requisition_id`, `title`, `document_url` and `status` to exact column headers.
+Select one worksheet by `sheet_id`, exact `sheet_name` or native Sheets `gid`. With no selector and no `gid`, **all tabs** are included. Preview before the first full sync of an unselected workbook: archived tabs can reopen jobs. Ask if the intended scope is unclear. CSV is one table. A Sheets `range` excludes the tab name.
+
+Preview shows the resolved `mapping`. Standard headers are inferred. Override unclear columns with exact names (`requisition_id`, `title`, `document_url`, optional `status`). Check duplicate Requisition IDs across tabs.
 
 Saving replaces the entire setup, even for a one-column edit. Before editing, use `get_job_register_configuration` and preserve unchanged settings, including the tab, range and optional mappings. Pass `requisitionId` and `documentUrl` as `requisition_id` and `document_url`. Ask if anything is missing.
 
-- **Check only:** `preview_job_register` reads the source and checks the mapping without saving or opening linked JDs. Keep the same inputs when paging: `nextCursor` goes to `after`, `nextMissingCursor` to `missing_after`.
+- **Check only:** `preview_job_register` checks the mapping without saving or opening linked JDs. Keep the same setup and account. Page through rows with `nextCursor` as `after`. For missing jobs, replace `after` with `missing_after` using `nextMissingCursor`. Never send both. A null `missing` is not an empty list.
 - **Save only when requested:** `configure_job_register` validates and saves the shared setup for future syncs. Return the register ID. Neither operation imports jobs.
 
 ## Choose a personal Drive account
@@ -28,6 +30,8 @@ Let MINDZ use the saved or sole account automatically. If a choice is needed, ca
 Only with approval to save the choice for future register and linked JD reads, call `configure_job_register_account` with the saved `job_register_id` and the chosen `driveAccountId` as `drive_account_id`. Saving doesn’t verify file access or affect other users.
 
 ## Inspect a row
+
+For any `list_job_register_rows` search, surface the `warning` when rows were skipped, even with no matches. Do not sum `skippedRowCount` across pages.
 
 For a row preview without a selected job, ask for a title or Requisition ID. Search the live source with `list_job_register_rows` and `q` when needed, even for jobs not yet imported. Offer matching titles and IDs if ambiguous. Pair the page’s `jobRegisterId` with the row’s `requisitionId`; another register may contain the same Requisition ID. If both IDs are known, go straight to `get_job_register_row` with `job_register_id` and `requisition_id`. Explain what the row would do using the returned state and detail. A request to find, inspect, or preview a row ends here.
 
@@ -39,16 +43,16 @@ Match by `jobRegisterId` and exact `requisitionId`, not title. Check unmatched I
 
 ## Sync jobs
 
-Use `list_job_register_imports` with `job_register_id` for history. Follow `nextCursor` as `after` even across empty pages. Check any receipt with `get_job_register_import` using `importId` as `import_id`. The register ID is optional for status.
+For the latest status, use `latestImport` from the register list. It may predate a configuration change; null means no current receipt. For history, use `list_job_register_imports` with `job_register_id`. Follow `nextCursor` as `after` even across empty pages. Check any receipt with `get_job_register_import` using `importId` as `import_id`. The register ID is optional for status.
 
-To find a lost sync ID, match `mode: "sync"`, `createdAt` and the original `requisitionId` (null for the whole register). History includes operator syncs and doesn't identify the initiator. If unsure, show the possible attempts and ask. Never retry an operator import as a sync.
+If the submission response is lost, check history before resubmitting. Match `mode: "sync"`, `startedAt` and the original `requisitionId` (null for the whole register). History includes operator syncs and doesn't identify the initiator. If unsure, show the possible attempts and ask. Never retry an operator import as a sync.
 
-For each job the recruiter asks to sync, check `get_job_register_row` first. Submit only ready rows, each with its exact `requisition_id`. Omit `requisition_id` only when the recruiter asks to sync the whole job register: that imports every row, including other people’s edits. Call `start_job_register_sync` with the job register ID and a fresh UUID as `sync_id` for each new sync. Keep each receipt.
+For each job the recruiter asks to sync, check `get_job_register_row` first. Submit only ready rows, each with its exact `requisition_id`. Supply the row selector to sync one row. Omit it only when the user explicitly requests synchronization of the entire register. A full sync includes other people’s edits. Call `start_job_register_sync` with the job register ID. Keep the returned `importId` for each sync.
 
-If the response is lost or the sync is pending, check `get_job_register_import` with the original `sync_id` as `import_id`, without `outcome` or `after`. While pending, recheck at intervals even if `nextCursor` is `null`. If still pending when you stop, return the receipt and put the status request alone in a fenced text block naming the workspace and import ID.
+For a pending sync, check `get_job_register_import` without `outcome` or `after`. While pending, recheck at intervals even if `nextCursor` is `null`. If still pending when you stop, return the receipt and put the status request alone in a fenced text block naming the workspace and import ID.
 
-Only the initiator can resume a pending Drive sync through the original interface. For an authorized retry, follow the tool’s recovery instructions. Keep the same job register and original scope (same `requisition_id` or whole register) and reuse the original sync ID unless the tool explicitly requires a new one.
+Do not automatically resubmit: another sync can repeat work. For an authorized new attempt, keep the original job register and scope (same `requisition_id` or whole register).
 
 Once `status` is `complete` or `failed`, read from the first page of that final status. Pass each `nextCursor` as `after` until it is `null`, keeping the same `outcome` filter if used. Report row outcomes separately from the overall status: a completed import can have failed rows, and a failed import can have saved jobs. Missing rows are reported, not removed.
 
-Sync copies the mapped fields into MINDZ, and every synced job stays active. It does not edit the job register, analyze the JD, or start a match run. For a successfully imported job, offer to [check its requirements](../prepare-job-profile/SKILL.md) using the same Requisition ID. For a row needing attention, follow the receipt’s guidance instead.
+Sync copies the mapped fields into MINDZ, and every synced job stays active. It does not edit the job register, analyze the JD, or start a match run. If analysis was requested, [prepare the job profile](../prepare-job-profile/SKILL.md) separately after that job succeeds. Otherwise offer to [check its requirements](../prepare-job-profile/SKILL.md) using the same Requisition ID. For a row needing attention, follow the receipt’s guidance instead.

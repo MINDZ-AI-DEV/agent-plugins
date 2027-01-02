@@ -171,10 +171,10 @@ When you want to make a change, specify the scope. For example:
 
 Ask **“List our job and candidate registers with links.”** Use the links for inspection. To configure a register as a workspace admin, provide the original Google Drive or Sheets link and specify the worksheet selection.
 
-- [Candidate register](plugins/mindz/skills/check-candidate-register/SKILL.md#configure-a-register): “Create a candidate register named Hiring from the Applicants tab in this workbook.” You can also select all tabs. Saving the selection doesn’t check file access or import candidates. Ask to [preview a proposed or saved selection](plugins/mindz/skills/check-candidate-register/SKILL.md#preview-or-sync-a-register) or, separately, to sync it as a workspace admin.
+- [Candidate register](plugins/mindz/skills/check-candidate-register/SKILL.md#configure-a-register): “Create a candidate register named Hiring from the Applicants tab in this workbook.” Saving doesn’t check access or import candidates. Admins can [preview or sync the full register](plugins/mindz/skills/check-candidate-register/SKILL.md#preview-or-sync-a-register). Recruiters can also search, inspect and sync a single row. Try “Find Ada in Hiring and show me the live row without importing it.”
 - [Job register](plugins/mindz/skills/sync-job-register/SKILL.md#preview-or-configure-a-register): “Preview a new register called Hiring using the Openings tab. Map Requisition ID to Req ID, title to Role, job description URL to JD Link and status to Status. Don’t save yet.” Ask to save the setup when ready. Sync jobs separately.
 
-To change an existing register, give its ID. Several registers can share a name or file. Changes affect future imports, not saved records. [Choosing your Drive account](plugins/mindz/skills/sync-job-register/SKILL.md#choose-a-personal-drive-account) affects only your own reads, not other workspace members.
+For either register, leaving the worksheet unspecified and omitting `gid` selects **all tabs**. Preview the selection first, especially if the workbook has archived tabs. To change an existing register, give its ID. Several registers can share a name or file. Changes affect future imports, not saved records. [Choosing your Drive account](plugins/mindz/skills/sync-job-register/SKILL.md#choose-a-personal-drive-account) affects only your own reads, not other workspace members.
 
 ### Resume pending work
 
